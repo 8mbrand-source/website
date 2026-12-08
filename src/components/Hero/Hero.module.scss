@@ -2,8 +2,8 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: 730px;
-  padding: 65px 0 100px;
+  min-height: 620px;
+  padding: 45px 0 65px;
   overflow: hidden;
   isolation: isolate;
   background: #08090b;
@@ -47,10 +47,12 @@
   );
 }
 
+/* MAIN CONTAINER */
+
 .container {
   position: relative;
   width: 100%;
-  min-height: 565px;
+  min-height: 490px;
   display: flex;
   align-items: center;
   padding-left: clamp(32px, 5vw, 80px);
@@ -62,14 +64,16 @@
   z-index: 5;
   width: 55%;
   max-width: 680px;
-  padding: 75px 25px 15px 0;
+  padding: 45px 25px 15px 0;
 }
+
+/* EYEBROW */
 
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
   color: #d5d5d5;
   font-size: 10px;
   font-weight: 700;
@@ -84,15 +88,53 @@
   border-radius: 50%;
   background: #f04418;
   box-shadow: 0 0 15px rgba(240, 68, 24, 0.8);
+  animation: dotFlicker 1.8s ease-in-out infinite;
 
   &::before {
     content: "";
     position: absolute;
     inset: -9px;
-    border: 1px solid rgba(240, 68, 24, 0.35);
+    border: 1px solid rgba(240, 68, 24, 0.6);
     border-radius: 50%;
+    animation: ringPulse 2s ease-out infinite;
   }
 }
+
+/* LIGHT ANIMATION */
+
+@keyframes dotFlicker {
+  0%, 100% {
+    opacity: 1;
+    box-shadow:
+      0 0 5px rgba(240, 68, 24, 0.8),
+      0 0 15px rgba(240, 68, 24, 0.7),
+      0 0 25px rgba(240, 68, 24, 0.3);
+  }
+
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 4px rgba(240, 68, 24, 0.3);
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.9);
+  }
+
+  70% {
+    opacity: 0.2;
+    transform: scale(1.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* TITLE */
 
 .title {
   margin: 0;
@@ -109,18 +151,20 @@
 
 .description {
   max-width: 520px;
-  margin: 30px 0 0;
+  margin: 25px 0 0;
   color: #a9adb4;
   font-size: 15px;
   line-height: 1.8;
 }
+
+/* BUTTONS */
 
 .buttons {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 15px;
-  margin-top: 30px;
+  margin-top: 26px;
 }
 
 .primaryButton,
@@ -170,11 +214,13 @@
   border-radius: 50%;
 }
 
+/* TRUST */
+
 .trust {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 42px;
+  margin-top: 32px;
 
   strong,
   span {
@@ -203,21 +249,21 @@
   background: rgba(240, 68, 24, 0.07);
 }
 
-/* DESNA STRANA - BEZ SLIKE I KRUGOVA */
+/* RIGHT SIDE */
 
 .visual {
   position: relative;
   width: 45%;
-  min-height: 565px;
+  min-height: 490px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 75px;
+  padding-top: 35px;
 }
 
 .visualTag {
   position: absolute;
-  top: 27%;
+  top: 25%;
   right: 5%;
   display: flex;
   align-items: center;
@@ -239,7 +285,7 @@
 .floatingCard {
   position: absolute;
   right: 12%;
-  bottom: 15%;
+  bottom: 12%;
   width: 260px;
   padding: 28px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -270,10 +316,37 @@
   font-size: 10px;
 }
 
+/* BOTTOM LEFT */
+
+.bottomLine {
+  position: absolute;
+  left: clamp(32px, 5vw, 80px);
+  bottom: 22px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: #858991;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.bottomDot {
+  width: 4px;
+  height: 4px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f04418;
+}
+
+/* BOTTOM RIGHT */
+
 .visualNumber {
   position: absolute;
-  left: 5%;
-  bottom: 8%;
+  left: 56%;
+  bottom: 22px;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 13px;
@@ -292,28 +365,6 @@
     color: rgba(255, 255, 255, 0.65);
     font-size: 8px;
   }
-}
-
-.bottomLine {
-  position: absolute;
-  left: clamp(32px, 5vw, 80px);
-  bottom: 25px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  color: #858991;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.7px;
-}
-
-.bottomDot {
-  width: 4px;
-  height: 4px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #f04418;
 }
 
 /* TABLET */
@@ -336,6 +387,10 @@
     right: 3%;
     width: 220px;
   }
+
+  .visualNumber {
+    left: 56%;
+  }
 }
 
 /* MOBILE */
@@ -343,7 +398,7 @@
 @media (max-width: 768px) {
   .hero {
     min-height: auto;
-    padding: 45px 0 85px;
+    padding: 35px 0 35px;
   }
 
   .container {
@@ -353,12 +408,10 @@
     padding: 0 24px;
   }
 
-  /* SPUSTEN CIJELI TEKST ISPOD HEADERA */
-
   .content {
     width: 100%;
     max-width: 100%;
-    padding: 115px 0 0;
+    padding: 90px 0 0;
   }
 
   .eyebrow {
@@ -395,13 +448,13 @@
 
   .visual {
     width: 100%;
-    min-height: 330px;
-    margin-top: 15px;
+    min-height: 290px;
+    margin-top: 5px;
     padding-top: 0;
   }
 
   .visualTag {
-    top: 12%;
+    top: 8%;
     right: 5%;
     padding: 10px 13px;
     font-size: 9px;
@@ -409,7 +462,7 @@
 
   .floatingCard {
     right: 5%;
-    bottom: 10%;
+    bottom: 7%;
     width: 205px;
     padding: 22px;
   }
@@ -419,8 +472,7 @@
   }
 
   .visualNumber {
-    left: 5%;
-    bottom: 12%;
+    display: none;
   }
 
   .bottomLine {
@@ -430,11 +482,13 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin: 25px 20px 0;
+    margin: 15px 20px 0;
     font-size: 7px;
     letter-spacing: 1px;
   }
 }
+
+/* SMALL MOBILE */
 
 @media (max-width: 420px) {
   .title {
@@ -447,10 +501,19 @@
   }
 
   .visual {
-    min-height: 290px;
+    min-height: 260px;
   }
 
   .bottomLine {
     font-size: 6px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrowDot,
+  .eyebrowDot::before {
+    animation: none;
   }
 }

@@ -2,16 +2,27 @@
 @use "../../styles/variables" as *;
 
 // ============================================
-// MMRAND — HEADER
+// MMRAND — FIXED HEADER
 // ============================================
 
 .header {
-  position: absolute;
+  position: fixed;
   top: 22px;
   left: 0;
   z-index: 1000;
   width: 100%;
   padding: 0 28px;
+  transition: top 0.3s ease;
+}
+
+.scrolled {
+  top: 10px;
+
+  .container {
+    background: rgba(12, 13, 16, 0.96);
+    border-color: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  }
 }
 
 .container {
@@ -29,6 +40,12 @@
   border-radius: 22px;
   background: rgba(12, 13, 16, 0.82);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 // LOGO
@@ -38,40 +55,6 @@
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
-}
-
-.logoIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-
-  border-radius: 11px;
-  background: $orange;
-  color: $white;
-
-  font-size: 25px;
-  font-weight: 900;
-  font-style: italic;
-}
-
-.logoText {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-
-  strong {
-    font-size: 17px;
-    letter-spacing: -0.5px;
-  }
-
-  small {
-    margin-top: 4px;
-    color: $gray-light;
-    font-size: 8px;
-    letter-spacing: 2px;
-  }
 }
 
 // DESKTOP NAVIGATION
@@ -140,6 +123,8 @@
   }
 }
 
+// MOBILE BUTTON
+
 .menuButton {
   display: none;
   align-items: center;
@@ -151,6 +136,7 @@
   border-radius: 50%;
   background: transparent;
   color: $white;
+  cursor: pointer;
 }
 
 // MOBILE MENU
@@ -159,7 +145,15 @@
   display: none;
 }
 
-// RESPONSIVE
+// MENU ACTIVE
+
+.menuActive {
+  .container {
+    border-color: rgba(240, 75, 25, 0.35);
+  }
+}
+
+// RESPONSIVE TABLET
 
 @media (max-width: 900px) {
   .header {
@@ -180,15 +174,22 @@
   }
 }
 
+// MOBILE
+
 @media (max-width: 700px) {
   .header {
     top: 12px;
     padding: 0 14px;
   }
 
+  .scrolled {
+    top: 6px;
+  }
+
   .container {
     min-height: 62px;
     padding: 0 15px;
+    border-radius: 17px;
   }
 
   .desktopNav {
@@ -218,8 +219,13 @@
 
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(-10px);
-    transition: $transition-fast;
+
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease,
+      transform 0.25s ease;
 
     nav {
       display: flex;
@@ -234,6 +240,7 @@
         border-bottom: 1px solid $border;
         color: $white;
         font-size: 16px;
+        text-decoration: none;
 
         &:hover {
           color: $orange-light;
@@ -245,6 +252,7 @@
   .mobileMenuOpen {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
   }
 
@@ -259,6 +267,7 @@
     border-radius: $radius-pill;
     background: $orange;
     color: $white;
+    text-decoration: none;
   }
 
   .mobileCaption {
@@ -267,5 +276,31 @@
     color: $gray-light;
     font-size: 10px;
     text-align: center;
+  }
+}
+
+// SMALL MOBILE
+
+@media (max-width: 380px) {
+  .header {
+    padding: 0 10px;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .logo img {
+    width: 135px !important;
+  }
+}
+
+// ACCESSIBILITY
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .container,
+  .mobileMenu {
+    transition: none;
   }
 }

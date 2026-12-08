@@ -1,0 +1,195 @@
+
+.signalGrid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* VIDLJIVA RESETKA */
+
+.gridLines {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.13) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.13) 1px,
+      transparent 1px
+    );
+
+  background-size: 70px 70px;
+
+  opacity: 0.65;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 100%
+  );
+}
+
+/* HORIZONTALNI SIGNALI */
+
+.horizontalSignals,
+.verticalSignals {
+  position: absolute;
+  inset: 0;
+}
+
+.horizontalTrack {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.horizontalTrail {
+  position: absolute;
+  top: -2px;
+  left: -220px;
+
+  width: 220px;
+  height: 5px;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(240, 68, 24, 0.04) 25%,
+    rgba(240, 68, 24, 0.25) 65%,
+    rgba(255, 100, 48, 0.9) 94%,
+    #ffffff 100%
+  );
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 5px rgba(240, 68, 24, 0.8),
+    0 0 12px rgba(240, 68, 24, 0.65),
+    0 0 25px rgba(240, 68, 24, 0.35);
+
+  animation: horizontalMove 5s linear infinite;
+}
+
+/* VERTIKALNI SIGNALI */
+
+.verticalTrack {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.verticalTrail {
+  position: absolute;
+  top: -220px;
+  left: -2px;
+
+  width: 5px;
+  height: 220px;
+
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(240, 68, 24, 0.04) 25%,
+    rgba(240, 68, 24, 0.25) 65%,
+    rgba(255, 100, 48, 0.9) 94%,
+    #ffffff 100%
+  );
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 5px rgba(240, 68, 24, 0.8),
+    0 0 12px rgba(240, 68, 24, 0.65),
+    0 0 25px rgba(240, 68, 24, 0.35);
+
+  animation: verticalMove 6s linear infinite;
+}
+
+/* KRETANJE SA DUGACKIM SVJETLOSNIM TRAGOM */
+
+@keyframes horizontalMove {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(calc(100vw + 300px));
+    opacity: 0;
+  }
+}
+
+@keyframes verticalMove {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(calc(100vh + 300px));
+    opacity: 0;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .gridLines {
+    background-size: 55px 55px;
+    opacity: 0.45;
+  }
+
+  .horizontalTrail {
+    width: 150px;
+    height: 4px;
+  }
+
+  .verticalTrail {
+    width: 4px;
+    height: 150px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .horizontalTrail,
+  .verticalTrail {
+    animation: none;
+    display: none;
+  }
+}
