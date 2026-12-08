@@ -3,6 +3,13 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from "./Footer.module.scss";
 
+// With Cache Components enabled, reading the current time directly in a
+// Server Component breaks prerendering. Caching it keeps the page static.
+async function CurrentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
 export default function Footer() {
   return (
     <footer className={styles.footer} id="footer">
@@ -116,7 +123,7 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <p>
-            © {new Date().getFullYear()} MMrand. All rights reserved.
+            © <CurrentYear /> MMrand. All rights reserved.
           </p>
 
           <span className={styles.bottomCenter}>

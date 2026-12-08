@@ -72,7 +72,7 @@ export default function Hero() {
 
           <div className={styles.imageWrapper}>
             <Image
-              src="/images/hero.jpg"
+              src="/images/hero.png"
               alt="MMrand digital technology"
               fill
               priority
