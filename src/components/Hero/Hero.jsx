@@ -1,6 +1,5 @@
 
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowUpRight,
   Play,
@@ -59,6 +58,7 @@ export default function Hero() {
             <div className={styles.trustIcon}>
               <Code2 size={20} />
             </div>
+
             <div>
               <strong>Built for what's next.</strong>
               <span>Technology meets creativity.</span>
@@ -67,20 +67,6 @@ export default function Hero() {
         </div>
 
         <div className={styles.visual}>
-          <div className={styles.orangeCircle} />
-          <div className={styles.outerCircle} />
-
-          <div className={styles.imageWrapper}>
-            <Image
-              src="/images/hero.png"
-              alt="MMrand digital technology"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 55vw"
-              className={styles.heroImage}
-            />
-          </div>
-
           <div className={styles.visualTag}>
             <Sparkles size={16} />
             <span>Innovation in motion</span>
@@ -88,11 +74,13 @@ export default function Hero() {
 
           <div className={styles.floatingCard}>
             <span className={styles.cardLabel}>OUR APPROACH</span>
+
             <strong>
               Ideas into
               <br />
               reality.
             </strong>
+
             <span className={styles.cardAccent}>
               Design. Develop. Deliver.
             </span>

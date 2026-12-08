@@ -12,8 +12,8 @@
 
 .backgroundGlow {
   position: absolute;
-  top: 10%;
-  left: 35%;
+  top: 15%;
+  right: 5%;
   width: 650px;
   height: 650px;
   border-radius: 50%;
@@ -33,9 +33,11 @@
   z-index: -1;
   opacity: 0.15;
   pointer-events: none;
+
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+
   background-size: 70px 70px;
 
   mask-image: linear-gradient(
@@ -46,21 +48,21 @@
 }
 
 .container {
-  position: static;
+  position: relative;
   width: 100%;
   min-height: 565px;
   display: flex;
   align-items: center;
   padding-left: clamp(32px, 5vw, 80px);
-  padding-right: 0;
+  padding-right: clamp(32px, 5vw, 80px);
 }
 
 .content {
   position: relative;
   z-index: 5;
-  width: 49%;
+  width: 55%;
   max-width: 680px;
-  padding: 15px 25px 15px 0;
+  padding: 75px 25px 15px 0;
 }
 
 .eyebrow {
@@ -201,65 +203,22 @@
   background: rgba(240, 68, 24, 0.07);
 }
 
-/* RIGHT SIDE VISUAL */
+/* DESNA STRANA - BEZ SLIKE I KRUGOVA */
 
 .visual {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 53%;
-  height: 100%;
+  position: relative;
+  width: 45%;
   min-height: 565px;
-  z-index: 1;
-}
-
-.imageWrapper {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: 2;
-
-  // Slika ide do desne ivice, sa blagim dijagonalnim ulazom.
-  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%, 0 17%);
-}
-
-.heroImage {
-  object-fit: cover;
-  object-position: 48% center;
-  transform: scale(1.02);
-  filter: saturate(1.08) contrast(1.05);
-}
-
-.orangeCircle {
-  position: absolute;
-  z-index: 1;
-  width: 440px;
-  height: 440px;
-  top: 50%;
-  left: 5%;
-  transform: translateY(-43%);
-  border-radius: 50%;
-  background: #f04418;
-  box-shadow: 0 0 100px rgba(240, 68, 24, 0.2);
-}
-
-.outerCircle {
-  position: absolute;
-  z-index: 0;
-  width: 560px;
-  height: 560px;
-  top: 50%;
-  left: -5%;
-  transform: translateY(-43%);
-  border: 1px solid rgba(240, 68, 24, 0.35);
-  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 75px;
 }
 
 .visualTag {
   position: absolute;
-  z-index: 4;
-  top: 24%;
-  right: 7%;
+  top: 27%;
+  right: 5%;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -267,7 +226,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 40px;
   color: #fff;
-  background: rgba(10, 11, 14, 0.85);
+  background: rgba(255, 255, 255, 0.035);
   backdrop-filter: blur(15px);
   font-size: 11px;
   font-weight: 600;
@@ -279,22 +238,21 @@
 
 .floatingCard {
   position: absolute;
-  z-index: 4;
-  right: 9%;
-  bottom: 3%;
-  width: 235px;
-  padding: 25px 25px 23px;
+  right: 12%;
+  bottom: 15%;
+  width: 260px;
+  padding: 28px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  background: rgba(12, 13, 16, 0.94);
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(20px);
 
   strong {
     display: block;
-    margin: 15px 0;
+    margin: 18px 0;
     color: #fff;
-    font-size: 25px;
+    font-size: 29px;
     line-height: 1.1;
     letter-spacing: -0.8px;
   }
@@ -314,9 +272,8 @@
 
 .visualNumber {
   position: absolute;
-  z-index: 4;
-  left: 7%;
-  bottom: 5%;
+  left: 5%;
+  bottom: 8%;
   display: flex;
   align-items: center;
   gap: 13px;
@@ -368,26 +325,16 @@
   }
 
   .content {
-    width: 50%;
+    width: 55%;
   }
 
   .visual {
-    width: 52%;
-  }
-
-  .orangeCircle {
-    width: 350px;
-    height: 350px;
-  }
-
-  .outerCircle {
-    width: 450px;
-    height: 450px;
+    width: 45%;
   }
 
   .floatingCard {
-    right: 5%;
-    width: 205px;
+    right: 3%;
+    width: 220px;
   }
 }
 
@@ -396,22 +343,22 @@
 @media (max-width: 768px) {
   .hero {
     min-height: auto;
-    padding: 55px 0 85px;
+    padding: 45px 0 85px;
   }
 
   .container {
-    position: relative;
-    display: flex;
     flex-direction: column;
     align-items: stretch;
     min-height: auto;
     padding: 0 24px;
   }
 
+  /* SPUSTEN CIJELI TEKST ISPOD HEADERA */
+
   .content {
     width: 100%;
     max-width: 100%;
-    padding: 0;
+    padding: 115px 0 0;
   }
 
   .eyebrow {
@@ -447,37 +394,14 @@
   }
 
   .visual {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: calc(100% + 48px);
-    height: 430px;
-    min-height: 430px;
-    margin: 45px -24px 0;
-  }
-
-  .imageWrapper {
-    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%, 0 14%);
-  }
-
-  .heroImage {
-    object-position: center;
-  }
-
-  .orangeCircle {
-    width: 290px;
-    height: 290px;
-    left: 5%;
-  }
-
-  .outerCircle {
-    width: 360px;
-    height: 360px;
-    left: -5%;
+    width: 100%;
+    min-height: 330px;
+    margin-top: 15px;
+    padding-top: 0;
   }
 
   .visualTag {
-    top: 15%;
+    top: 12%;
     right: 5%;
     padding: 10px 13px;
     font-size: 9px;
@@ -485,18 +409,18 @@
 
   .floatingCard {
     right: 5%;
-    bottom: 5%;
-    width: 185px;
-    padding: 18px;
+    bottom: 10%;
+    width: 205px;
+    padding: 22px;
   }
 
   .floatingCard strong {
-    font-size: 21px;
+    font-size: 24px;
   }
 
   .visualNumber {
-    left: 6%;
-    bottom: 7%;
+    left: 5%;
+    bottom: 12%;
   }
 
   .bottomLine {
@@ -506,7 +430,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin: 35px 20px 0;
+    margin: 25px 20px 0;
     font-size: 7px;
     letter-spacing: 1px;
   }
@@ -523,8 +447,7 @@
   }
 
   .visual {
-    height: 350px;
-    min-height: 350px;
+    min-height: 290px;
   }
 
   .bottomLine {
