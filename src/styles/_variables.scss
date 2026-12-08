@@ -1,0 +1,48 @@
+
+// ============================================
+// MMRAND — GLOBAL DESIGN VARIABLES
+// ============================================
+
+// COLORS
+$black: #08090C;
+$black-light: #101114;
+$dark: #151619;
+$dark-card: #111216;
+
+$orange: #F04B19;
+$orange-light: #FF632E;
+$orange-dark: #D93B10;
+
+$white: #FFFFFF;
+$white-soft: #E8E8E8;
+$gray: #A0A0A0;
+$gray-light: #777777;
+$border: rgba(255, 255, 255, 0.12);
+
+// TYPOGRAPHY
+$font-primary: Arial, Helvetica, sans-serif;
+
+// LAYOUT
+$container: 1360px;
+$container-padding: 70px;
+
+// BORDER RADIUS
+$radius-small: 10px;
+$radius-medium: 16px;
+$radius-large: 24px;
+$radius-pill: 100px;
+
+// TRANSITIONS
+$transition-fast: 0.25s ease;
+$transition: 0.4s ease;
+$transition-slow: 0.7s ease;
+
+// SHADOWS
+$shadow-card: 0 10px 35px rgba(0, 0, 0, 0.25);
+$shadow-orange: 0 8px 30px rgba(240, 75, 25, 0.2);
+
+// BREAKPOINTS
+$mobile: 576px;
+$tablet: 768px;
+$laptop: 1024px;
+$desktop: 1280px;

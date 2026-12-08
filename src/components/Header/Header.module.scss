@@ -1,0 +1,271 @@
+
+@use "../../styles/variables" as *;
+
+// ============================================
+// MMRAND — HEADER
+// ============================================
+
+.header {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  padding: 0 28px;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1360px;
+  min-height: 68px;
+  margin: 0 auto;
+  padding: 0 26px;
+
+  border: 1px solid $border;
+  border-radius: 22px;
+  background: rgba(12, 13, 16, 0.82);
+  backdrop-filter: blur(20px);
+}
+
+// LOGO
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+
+  border-radius: 11px;
+  background: $orange;
+  color: $white;
+
+  font-size: 25px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+
+  strong {
+    font-size: 17px;
+    letter-spacing: -0.5px;
+  }
+
+  small {
+    margin-top: 4px;
+    color: $gray-light;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+// DESKTOP NAVIGATION
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.035);
+
+  a {
+    position: relative;
+    padding: 10px 15px;
+    color: $gray;
+    font-size: 13px;
+    transition: $transition-fast;
+
+    &:hover,
+    &.active {
+      color: $white;
+    }
+
+    &.active::after {
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      width: 18px;
+      height: 2px;
+      border-radius: 5px;
+      background: $orange;
+      content: "";
+      transform: translateX(-50%);
+    }
+  }
+}
+
+// ACTIONS
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.talkButton {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 19px;
+
+  border: 1px solid rgba(240, 75, 25, 0.7);
+  border-radius: $radius-pill;
+
+  color: $orange-light;
+  font-size: 12px;
+
+  transition: $transition-fast;
+
+  &:hover {
+    background: $orange;
+    color: $white;
+    border-color: $orange;
+  }
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid $border;
+  border-radius: 50%;
+  background: transparent;
+  color: $white;
+}
+
+// MOBILE MENU
+
+.mobileMenu {
+  display: none;
+}
+
+// RESPONSIVE
+
+@media (max-width: 900px) {
+  .header {
+    padding: 0 20px;
+  }
+
+  .desktopNav {
+    gap: 0;
+
+    a {
+      padding: 10px 9px;
+      font-size: 12px;
+    }
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    top: 12px;
+    padding: 0 14px;
+  }
+
+  .container {
+    min-height: 62px;
+    padding: 0 15px;
+  }
+
+  .desktopNav {
+    display: none;
+  }
+
+  .talkButton {
+    display: none;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+
+  .mobileMenu {
+    position: absolute;
+    top: 70px;
+    left: 14px;
+    right: 14px;
+
+    display: block;
+    padding: 20px;
+
+    border: 1px solid $border;
+    border-radius: 18px;
+    background: #101114;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: $transition-fast;
+
+    nav {
+      display: flex;
+      flex-direction: column;
+
+      a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 5px;
+
+        border-bottom: 1px solid $border;
+        color: $white;
+        font-size: 16px;
+
+        &:hover {
+          color: $orange-light;
+        }
+      }
+    }
+  }
+
+  .mobileMenuOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .mobileContact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 14px;
+
+    border-radius: $radius-pill;
+    background: $orange;
+    color: $white;
+  }
+
+  .mobileCaption {
+    display: block;
+    margin-top: 20px;
+    color: $gray-light;
+    font-size: 10px;
+    text-align: center;
+  }
+}

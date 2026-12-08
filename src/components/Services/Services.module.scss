@@ -1,0 +1,584 @@
+
+@use "../../styles/variables" as *;
+
+// ============================================
+// MMRAND — SERVICES SECTION
+// ============================================
+
+.services {
+  position: relative;
+  width: 100%;
+  padding: 125px 0 110px;
+  overflow: hidden;
+  background: $black;
+}
+
+.container {
+  position: relative;
+  width: min($container, calc(100% - 100px));
+  margin: 0 auto;
+}
+
+// SECTION HEADER
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.heading {
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+
+    color: $orange;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    color: $white;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -2px;
+
+    span {
+      color: $orange;
+    }
+  }
+}
+
+// ANIMATED ORANGE DOT
+
+.dot {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: $orange;
+  box-shadow:
+    0 0 8px rgba(240, 75, 25, 0.8),
+    0 0 18px rgba(240, 75, 25, 0.45);
+
+  animation: dotFlicker 2.5s ease-in-out infinite;
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+
+  border: 1px solid rgba(240, 75, 25, 0.55);
+  border-radius: 50%;
+
+  animation: dotRipple 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes dotFlicker {
+  0%,
+  100% {
+    opacity: 1;
+    background: $orange;
+    box-shadow:
+      0 0 8px rgba(240, 75, 25, 0.8),
+      0 0 18px rgba(240, 75, 25, 0.45);
+  }
+
+  45% {
+    opacity: 0.75;
+    box-shadow:
+      0 0 5px rgba(240, 75, 25, 0.5),
+      0 0 10px rgba(240, 75, 25, 0.2);
+  }
+
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 3px rgba(240, 75, 25, 0.2);
+  }
+
+  55% {
+    opacity: 1;
+    box-shadow:
+      0 0 12px rgba(240, 75, 25, 1),
+      0 0 25px rgba(240, 75, 25, 0.65);
+  }
+}
+
+@keyframes dotRipple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+// INTRO
+
+.intro {
+  max-width: 390px;
+  padding-bottom: 5px;
+
+  p {
+    color: $gray;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+
+  color: $orange;
+  font-size: 12px;
+  font-weight: 500;
+
+  transition: $transition-fast;
+
+  &:hover {
+    gap: 15px;
+    color: $orange-light;
+  }
+}
+
+// SERVICES GRID
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+// CARD
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  padding: 22px;
+
+  overflow: hidden;
+  border: 1px solid $border;
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    #151619 0%,
+    #0d0e11 100%
+  );
+
+  transition:
+    border-color 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+
+  &:hover {
+    border-color: rgba(240, 75, 25, 0.55);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+
+    .visualOrb {
+      transform: scale(1.13) rotate(15deg);
+    }
+
+    .visualInner {
+      transform: scale(1.08);
+      color: $orange-light;
+    }
+
+    .learnMore {
+      color: $orange-light;
+    }
+  }
+}
+
+.cardTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.number {
+  color: $orange;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid rgba(240, 75, 25, 0.25);
+  border-radius: 11px;
+
+  background: rgba(240, 75, 25, 0.06);
+  color: $orange;
+}
+
+// ABSTRACT CSS VISUALS
+
+.visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 145px;
+  margin: 8px -5px 8px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.visualOrb {
+  position: absolute;
+  width: 155px;
+  height: 155px;
+
+  border: 1px solid rgba(240, 75, 25, 0.45);
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(240, 75, 25, 0.22),
+    rgba(240, 75, 25, 0.03) 60%,
+    transparent 72%
+  );
+
+  box-shadow: 0 0 50px rgba(240, 75, 25, 0.12);
+  transition: transform 0.7s ease;
+}
+
+.visualLine {
+  position: absolute;
+  width: 85%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(240, 75, 25, 0.65),
+    transparent
+  );
+
+  transform: rotate(-28deg);
+}
+
+.visualInner {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 85px;
+  height: 85px;
+
+  border: 1px solid rgba(240, 75, 25, 0.3);
+  border-radius: 24px;
+
+  background: rgba(10, 11, 14, 0.8);
+  color: $orange;
+
+  box-shadow: 0 0 35px rgba(240, 75, 25, 0.12);
+  transform: rotate(-8deg);
+
+  transition: $transition;
+}
+
+.visualLabel {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 8px;
+  letter-spacing: 1.6px;
+}
+
+// INDIVIDUAL VISUAL STYLES
+
+.software {
+  .visualOrb {
+    width: 130px;
+    height: 130px;
+    border-radius: 30%;
+    transform: rotate(45deg);
+  }
+
+  .visualInner {
+    border-radius: 18px;
+  }
+}
+
+.web {
+  .visualOrb {
+    width: 190px;
+    height: 110px;
+    border-radius: 50%;
+  }
+
+  .visualInner {
+    transform: none;
+  }
+}
+
+.mobile {
+  .visualOrb {
+    width: 120px;
+    height: 175px;
+    border-radius: 30px;
+  }
+
+  .visualInner {
+    width: 65px;
+    height: 105px;
+    border-radius: 15px;
+    transform: none;
+  }
+}
+
+.design {
+  .visualOrb {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+  }
+
+  .visualLine {
+    transform: rotate(35deg);
+  }
+
+  .visualInner {
+    border-radius: 50%;
+    transform: none;
+  }
+}
+
+.ai {
+  .visualOrb {
+    width: 170px;
+    height: 100px;
+    border-radius: 50%;
+    transform: rotate(-35deg);
+  }
+
+  .visualInner {
+    border-radius: 50%;
+    transform: none;
+  }
+}
+
+.cloud {
+  .visualOrb {
+    width: 175px;
+    height: 120px;
+    border-radius: 50%;
+  }
+
+  .visualInner {
+    border-radius: 50%;
+    transform: none;
+  }
+}
+
+// CARD CONTENT
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+
+  h3 {
+    color: $white;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+  }
+
+  p {
+    max-width: 320px;
+    min-height: 58px;
+    margin-top: 9px;
+
+    color: $gray;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
+
+.learnMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+
+  color: $orange;
+  font-size: 11px;
+  font-weight: 500;
+
+  transition: $transition-fast;
+
+  &:hover {
+    gap: 13px;
+  }
+}
+
+// BOTTOM NOTE
+
+.bottomNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 55px;
+
+  p {
+    flex-shrink: 0;
+    color: $gray-light;
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    span {
+      color: $orange;
+    }
+  }
+}
+
+.noteLine {
+  width: 80px;
+  height: 1px;
+  background: $border;
+}
+
+// TABLET
+
+@media (max-width: 1000px) {
+  .container {
+    width: calc(100% - 60px);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    min-height: 350px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+  }
+}
+
+// MOBILE
+
+@media (max-width: 650px) {
+  .services {
+    padding: 85px 0 75px;
+  }
+
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .sectionHeader {
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .heading h2 {
+    font-size: 37px;
+    letter-spacing: -1.7px;
+  }
+
+  .intro {
+    max-width: 100%;
+
+    p {
+      font-size: 12px;
+    }
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .card {
+    min-height: 330px;
+    padding: 20px;
+  }
+
+  .visual {
+    height: 135px;
+  }
+
+  .cardContent {
+    h3 {
+      font-size: 17px;
+    }
+
+    p {
+      min-height: auto;
+      font-size: 11px;
+    }
+  }
+
+  .bottomNote {
+    gap: 10px;
+    margin-top: 35px;
+
+    p {
+      font-size: 7px;
+      letter-spacing: 1px;
+    }
+  }
+
+  .noteLine {
+    width: 25px;
+  }
+}
+
+// ACCESSIBILITY
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .dot::after {
+    animation: none !important;
+  }
+
+  .card,
+  .visualOrb,
+  .visualInner,
+  .learnMore,
+  .exploreLink {
+    transition: none !important;
+  }
+}
